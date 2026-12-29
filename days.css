@@ -1,0 +1,26 @@
+/* Peyvaste 8.3.0 — per-habit weekdays */
+.habit-days-v83{margin:12px 0 4px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.habit-days-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.habit-days-head .field-label{margin:0}
+.days-summary{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.day-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day-chip{min-height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:background .15s,color .15s,transform .1s,border-color .15s}
+.day-chip:active{transform:scale(.94)}
+.day-chip.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--primary) 30%,transparent)}
+.day-chip:focus-visible,.day-preset:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.day-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.day-preset{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.day-preset.on{border-color:var(--primary);color:var(--primary);background:var(--primary-soft);font-weight:700}
+.days-tag{font-style:normal;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:1px 7px;border-radius:999px;margin-inline-end:2px}
+.rest-today{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;border:1px dashed var(--line);background:var(--primary-soft)}
+.rest-today>span{font-size:26px}
+.rest-today b{display:block;color:var(--ink);font-size:15px}
+.rest-today small{color:var(--muted);font-size:12px;line-height:1.7}
+@media (max-width:380px){.day-chips{gap:4px}.day-chip{min-height:34px;font-size:13px}}
+@media (min-width:700px){.day-chips{max-width:420px}}
+.duration-v83{display:flex;flex-direction:column;gap:4px;min-width:92px;font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:auto;margin-inline-end:8px}
+.duration-v83 i{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.duration-v83 b{display:block;height:100%;border-radius:9px;background:var(--primary)}
+.routine-done-v83{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--primary) 35%,var(--line))}
+.routine-done-v83>div{flex:1;min-width:180px}.routine-done-v83 h3{margin:0 0 4px;font-size:15px}
+.routine-done-v83 .done-emoji{font-size:30px}

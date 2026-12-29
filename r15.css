@@ -1,0 +1,37 @@
+/* Peyvaste 8.6.6-r15-1 — perseverance, goal, savings & compounding (quiet, optional; hidden by «امکانات بیشتر») */
+/* currentColor-based tints so every theme (light/dark, glass r13, soft r14, Iran) reads correctly */
+.r15-goal{display:flex;align-items:baseline;gap:6px;margin:4px 0 0!important;font-size:.86em;font-weight:600;opacity:.82;line-height:1.7;overflow-wrap:anywhere}
+.r15-back{display:flex;align-items:center;gap:8px;margin:2px 0 14px!important;padding:9px 14px;border-radius:16px;font-size:.92em;font-weight:700;line-height:1.7;background:color-mix(in srgb,var(--accent,#2f8f6b) 11%,transparent);border:1px solid color-mix(in srgb,var(--accent,#2f8f6b) 24%,transparent);color:inherit}
+.r15-save{margin:14px 0 4px;padding:12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.r15-save-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:700;font-size:.92em}
+.r15-save-in>span{flex:1 1 100%}
+.r15-save-in input.field{flex:1 1 auto;min-width:0;width:auto;max-width:240px;min-height:40px;padding:6px 12px;text-align:center;direction:rtl;font-weight:700}
+.r15-save-in small{opacity:.75}
+.r15-save-sum{margin:8px 0 0!important;font-size:.88em;opacity:.85}
+.r15-goalbar{margin-top:10px}
+.r15-goalbar-top{display:flex;justify-content:space-between;gap:8px;font-size:.86em;font-weight:600;margin-bottom:6px;flex-wrap:wrap}
+.r15-goalbar>i{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.r15-goalbar>i>b{display:block;height:100%;border-radius:inherit;background:var(--accent,#2f8f6b);transition:width .4s ease}
+.r15-quick{margin:0 0 16px;padding:12px 14px;border-radius:18px;border:1px dashed color-mix(in srgb,currentColor 22%,transparent)}
+.r15-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:6px}
+.r15-chip{font:inherit;font-size:.86em;font-weight:700;min-height:42px;padding:8px 10px;white-space:nowrap;border-radius:99px;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 5%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent);transition:transform .15s ease,background-color .2s ease,border-color .2s ease}
+.r15-chip.on{background:color-mix(in srgb,var(--accent,#2f8f6b) 16%,transparent);border-color:color-mix(in srgb,var(--accent,#2f8f6b) 55%,transparent)}
+.r15-chip:active{transform:scale(.975)}
+.r15-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--accent,#2f8f6b) 60%,transparent);outline-offset:2px}
+.r15-quick .field-hint{margin:8px 0 0}
+.field-label small{font-weight:500;opacity:.75}
+.field-row.r15-money{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.r15-money .field{direction:rtl}
+.r15-money .field-label{white-space:normal}
+@media (max-width:360px){.field-row.r15-money{grid-template-columns:1fr}}
+.r15-comeback{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:12px 0 0!important;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,currentColor 5%,transparent);font-weight:600;line-height:1.7}
+.r15-comeback b{font-size:1.1em}
+.r15-comeback small{flex:1 1 100%;opacity:.75;font-weight:500}
+.rh-goal{margin-top:8px!important}
+.xr-compound{grid-column:1/-1;margin-top:14px}
+.xr-comp{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px}
+.xr-comp li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.xr-comp li p{margin:0!important;line-height:1.8}
+.xr-comp-ic{flex:0 0 auto;font-size:1.15em;line-height:1.6}
+.xr-comp-all{font-weight:600}
+@media (prefers-reduced-motion:reduce){.r15-chip,.r15-goalbar>i>b{transition:none}}

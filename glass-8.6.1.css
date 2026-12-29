@@ -1,0 +1,52 @@
+/* Colorless optical glass: only neutral light, refraction and a polished rim. */
+:root[data-appearance] .task-deck[data-material="glass"]{
+ --glass-fill:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.14) 44%,rgba(255,255,255,.30));
+ --glass-ink:#242831;--glass-secondary:#4d5360;--glass-edge:rgba(255,255,255,.94);
+ --glass-rim:rgba(112,120,133,.38);--glass-shadow:rgba(29,34,45,.19);
+ --mat-bg:var(--glass-fill);--mat-text:var(--glass-ink);--mat-secondary:var(--glass-secondary);
+ --mat-edge:var(--glass-edge);--mat-inner:rgba(255,255,255,.48);--mat-art:transparent;
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]{
+ --glass-fill:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 44%,rgba(255,255,255,.07));
+ --glass-ink:#f8f9fc;--glass-secondary:#d3d7df;--glass-edge:rgba(255,255,255,.57);
+ --glass-rim:rgba(180,185,196,.24);--glass-shadow:rgba(0,0,0,.40);
+ --mat-inner:rgba(255,255,255,.17);
+}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card{
+ --mat-bg:var(--glass-fill);--mat-text:var(--glass-ink);--mat-secondary:var(--glass-secondary);--mat-inner:rgba(255,255,255,.28);
+ background:var(--glass-fill)!important;color:var(--glass-ink)!important;
+ border:1px solid var(--glass-edge)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.78),inset 1px 0 0 rgba(255,255,255,.24),inset -1px -1px 1px rgba(255,255,255,.12),0 2px 0 var(--glass-rim),0 4px 0 rgba(100,106,118,.12),0 16px 29px -13px var(--glass-shadow)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* Refraction is confined to the active card to keep the mobile wheel smooth. */
+:root[data-appearance] .task-deck[data-material="glass"] .task-card.is-current{
+ backdrop-filter:blur(12px) saturate(.12)!important;-webkit-backdrop-filter:blur(12px) saturate(.12)!important;
+}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card::before{display:none!important;animation:none!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card::after{
+ content:'';display:block!important;position:absolute;inset:4px!important;border-radius:19px!important;pointer-events:none;z-index:-1;
+ border:1px solid rgba(255,255,255,.22)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 27%,transparent 77%,rgba(255,255,255,.04))!important;
+ animation:none!important;opacity:1!important;
+}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card :is(h2,.task-target strong){color:var(--glass-ink)!important;text-shadow:0 1px 1px rgba(127,127,127,.07)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card :is(.task-day-note,.task-note-btn,.task-target){color:var(--glass-secondary)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-note-btn{background:rgba(127,127,127,.055)!important;border-color:var(--glass-rim)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary{
+ background:linear-gradient(180deg,#535b67,#343b46)!important;color:#fff!important;border:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #262d37,0 7px 14px rgba(0,0,0,.1)!important;text-shadow:none!important;
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-done.btn-primary{
+ background:linear-gradient(180deg,#f4f5f7,#c8cdd5)!important;color:#242a33!important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 0 #838a95,0 7px 14px rgba(0,0,0,.18)!important;
+}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary::after{display:none!important;animation:none!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary .ico{color:inherit!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary:focus-visible{outline-color:var(--glass-ink)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary:active:not(:disabled){box-shadow:inset 0 2px 5px rgba(0,0,0,.14),0 1px 0 var(--glass-rim)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .deck-list-row[data-hue]{--row-bg:var(--glass-fill);--row-ink:var(--glass-ink);--row-edge:var(--glass-rim);background:var(--glass-fill)!important;color:var(--glass-ink);border-color:var(--glass-edge)}
+:root[data-appearance] .task-deck[data-material="glass"] .deck-list-copy :is(strong,small,.deck-list-target){color:var(--glass-ink)!important}
+.deck-materials button[data-material="glass"]{--mat-bg:linear-gradient(135deg,#ffffff99,#ffffff14 55%,#ffffff61);--mat-edge:#b5bbc6;--mat-shine:#fff}
+.deck-materials button[data-material="glass"] .deck-mat-swatch{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:inset 0 1px 0 #fff9,0 2px 0 #858b9733}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root[data-appearance] .task-deck[data-material="glass"]{--glass-fill:linear-gradient(135deg,#f6f7f9ed,#e4e7eccf)}:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]{--glass-fill:linear-gradient(135deg,#363b47ed,#252a35d9)}}

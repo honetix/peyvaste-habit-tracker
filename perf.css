@@ -1,0 +1,13 @@
+/* Peyvaste r10 — performance. No visual feature changes.
+   1) The full-screen deck is opaque, so the page behind it is taken out of rendering while it is open.
+   2) On phones/tablets the per-card backdrop blur (invisible over the soft background, but very costly
+      on every repaint/scroll) is dropped; cards keep their surface colour and shadow. */
+html.deck-open #app>.v4-shell,html.deck-open #app>.mobile-nav{display:none!important}
+@media (max-width:900px),(pointer:coarse){
+  .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+/* 3) Long self-knowledge archive: off-screen entries are laid out/painted only when scrolled near. */
+.mx .mx-archive>.mx-entry{content-visibility:auto;contain-intrinsic-size:auto 180px}
+/* 4) Ambient Lottie scenes repaint on their own layer instead of invalidating the whole page. */
+[data-lottie]{contain:layout paint;will-change:transform}
+.x-report-entry .x-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}

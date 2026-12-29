@@ -1,0 +1,19 @@
+/* Local, code-native polish: no network fonts, no rasterized controls. */
+:root { --aurora-edge:rgba(41,213,199,.22); }
+body { padding-top:env(safe-area-inset-top); }
+.card { border-color:var(--aurora-edge); }
+.companion-button { position:relative; isolation:isolate; }
+.companion-button::before { content:''; position:absolute; inset:15%; z-index:-1; border-radius:50%; background:radial-gradient(ellipse,#75fcd64d,transparent 70%); }
+.companion-button img { animation:aurora-breathe 6s ease-in-out infinite; transform-origin:50% 90%; }
+.btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--primary); outline-offset:4px; }
+.native-settings { display:grid; gap:16px; padding-block:16px; }
+.native-settings label { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.native-settings input[type=time] { padding:10px; border-radius:12px; background:var(--surface); color:var(--ink); border:1px solid var(--line); }
+@keyframes aurora-breathe { 50% { transform:translateY(-3px) rotate(1deg); } }
+:root[data-reduce-motion=true] *, :root[data-reduce-motion=true] *::before, :root[data-reduce-motion=true] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+:root[data-scene="night"],:root[data-scene="dusk"] { --v72-world:url('./art/aurora-sanctuary-v81.webp');--v72-world-position:60% 55%;--v72-filter:saturate(1.08) brightness(.96); }
+.focus-modal::before { background-image:url('./art/aurora-sanctuary-v81.webp'); }
+
+.javaneh-growth {position:absolute;inset:0;pointer-events:none;}

@@ -1,0 +1,64 @@
+/* Peyvaste 7.2 • Living Aurora: additive visual layer; all controls remain native HTML. */
+:root{--v72-frost:#e4fffc;--v72-glass:rgba(5,36,55,.86)}
+/* Daypart scenes stay completely offline and animate through opacity/filter only. */
+:root[data-scene="dawn"]{--v72-world:url('./art/sunrise-lake-v71.webp');--v72-world-position:50% 55%;--v72-filter:sepia(.07) saturate(1.17) brightness(1.04);--v72-sky:rgba(255,193,103,.13)}
+:root[data-scene="day"]{--v72-world:url('./art/sunrise-lake-v71.webp');--v72-world-position:50% 52%;--v72-filter:saturate(1.22) brightness(1.16);--v72-sky:rgba(41,237,201,.10)}
+:root[data-scene="dusk"]{--v72-world:url('./art/gentle-return-v71.webp');--v72-world-position:50% 48%;--v72-filter:saturate(1.14) brightness(.88);--v72-sky:rgba(173,97,225,.18)}
+:root[data-scene="night"]{--v72-world:url('./art/focus-world.svg');--v72-world-position:50% 45%;--v72-filter:saturate(1.28) brightness(.78);--v72-sky:rgba(63,63,192,.23)}
+.hero.cinematic-hero.world-dynamic-v72 .hero-backdrop{
+ background:linear-gradient(270deg,#02182ae8 0%,#042438a3 38%,#071e351c 84%),var(--v72-world) var(--v72-world-position)/cover no-repeat!important;
+ filter:var(--v72-filter);transition:filter .8s ease,background-color .8s ease;
+}
+.hero.world-dynamic-v72{isolation:isolate}
+.hero.world-dynamic-v72::after{box-shadow:inset 0 0 95px var(--v72-sky),0 0 25px #88ecf814!important}
+.scene-indicator-v72{position:absolute;z-index:5;top:15px;left:16px;background:rgba(1,25,48,.75);border:1px solid #a2fff19d;box-shadow:0 0 19px #34e8de35;padding:8px 12px;border-radius:100px;color:#e6fffc;backdrop-filter:blur(14px);font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap}
+/* Character has its own SVG artwork; it is never a screenshot of a button. */
+.companion-v72{position:relative;display:flex;align-items:center;gap:16px;min-height:132px;margin-top:-3px;padding:10px 19px 10px 9px;border:1px solid #52e4d978;border-radius:24px;background:linear-gradient(115deg,#083849df,#17284edc,#0b3545f2);box-shadow:0 12px 40px #00132580,0 0 27px #33dacf15,inset 0 1px #b8fff73a;overflow:hidden;color:#ecffff}
+.companion-v72::before{content:"";position:absolute;width:240px;height:120px;right:-25px;top:-40px;background:radial-gradient(ellipse,#35eab128,transparent 70%);pointer-events:none}
+.companion-button{width:112px;height:116px;flex:0 0 112px;display:grid;place-items:center;position:relative;background:transparent!important;border:0;border-radius:22px;cursor:pointer;transition:transform .18s;filter:drop-shadow(0 7px 15px #2aedce5b);outline-offset:3px}
+.companion-button img{max-width:100%;max-height:100%;object-fit:contain;animation:buddy-float-v72 5s ease-in-out infinite;transform-origin:center bottom}
+.companion-button:hover{transform:translateY(-3px)}
+.companion-button:focus-visible{outline:3px solid #b8ff4d}
+.companion-talk{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;line-height:1.9}
+.companion-talk strong{font-size:calc(14px * var(--text-scale,1));color:#c5ff78}
+.companion-talk span{font-size:calc(12px * var(--text-scale,1));color:#e4f9fc}
+.mascot-bounce-v72 img{animation:buddy-cheer-v72 .65s ease-out 1!important}
+@keyframes buddy-float-v72{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes buddy-cheer-v72{0%{transform:translateY(0) scale(.92)}35%{transform:translateY(-14px) scale(1.1) rotate(-8deg)}70%{transform:translateY(-4px) rotate(5deg)}100%{transform:translateY(0) scale(1)}}
+/* Advanced garden: selected character changes by routine, with milestone progress. */
+.garden-page{overflow:hidden}
+.garden-feature-scene.v72-feature{height:335px!important;background:linear-gradient(0deg,#041a2bdf 0%,#04172c26 40%,#021c2b26 72%),url('./art/garden-world.svg') 50% 50%/cover no-repeat!important;isolation:isolate}
+.garden-spotlight-v72{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);height:235px;width:230px;display:grid;place-items:center;z-index:2;filter:drop-shadow(0 0 30px #87ffe170)}
+.garden-spotlight-v72::before{content:"";position:absolute;inset:38% 5% 5%;background:radial-gradient(ellipse,#00d6c4a1,transparent 70%);filter:blur(12px)}
+.garden-spotlight-v72 img{width:190px;height:206px;position:relative;object-fit:contain;animation:garden-grow-v72 5.3s ease-in-out infinite alternate;filter:drop-shadow(0 16px 12px #0008)}
+.garden-spotlight-v72 .lottie-field{position:absolute;inset:-12px;pointer-events:none;opacity:.8}
+@keyframes garden-grow-v72{from{transform:translateY(4px) scale(.98)}to{transform:translateY(-6px) scale(1.025)}}
+.garden-feature-scene.v72-feature .garden-scene-caption{right:15px;left:15px;bottom:13px;z-index:5;text-align:center;font-weight:800}
+.garden-detail-v72{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:start;padding:17px 18px;margin:0 0 20px;border:1px solid #58c9c783;background:linear-gradient(128deg,#051d32e0,#073c4ad4);border-radius:21px;color:#efffff;box-shadow:inset 0 1px 0 #e8ffeb28}
+.garden-detail-v72 strong{font-size:calc(16px * var(--text-scale,1));color:#ccff8a}
+.garden-detail-v72 p{margin:8px 0 0;color:#d3f0f2;font-size:calc(11px * var(--text-scale,1));line-height:1.85}
+.garden-stage-v72{background:#17635d69;border:1px solid #6deeda7c;border-radius:30px;padding:8px 10px;color:#c6fff3;font-size:calc(11px * var(--text-scale,1));white-space:nowrap}
+.garden-next-v72{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;margin-top:1px}
+.garden-next-v72>div:first-child{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:#b8e6e5;font-size:calc(10.5px * var(--text-scale,1))}
+.garden-next-v72 b{color:#e0ffb0}.growth-track-v72{height:9px;border:1px solid #488ba672;border-radius:999px;background:#061e32;overflow:hidden}
+.growth-track-v72 span{display:block;height:100%;background:linear-gradient(90deg,#23cae4,#60efd1,#cdff5a);border-radius:inherit;box-shadow:0 0 13px #74eaffbd}
+.garden-hint-v72{color:#c8e7ea;font-size:calc(11px * var(--text-scale,1));line-height:1.85;margin-bottom:16px}
+.garden-choose-v72{width:100%;text-align:right;cursor:pointer;transition:transform .17s,border .17s,box-shadow .17s;min-width:0!important}
+.garden-choose-v72:hover{transform:translateY(-4px);border-color:#baffc7!important}
+.garden-choose-v72.v72-selected{border:2px solid #83fff1!important;box-shadow:0 0 0 3px #2deec21f,0 14px 38px #11e2c124!important}
+.garden-choose-v72:focus-visible{outline:3px solid #cdff53;outline-offset:3px}
+.v72-species.species-1 .aurora-plant{filter:hue-rotate(43deg) drop-shadow(0 0 8px #befcf6)}
+.v72-species.species-2 .aurora-plant{filter:hue-rotate(97deg) drop-shadow(0 0 8px #c1a4ff)}
+.v72-species.species-3 .aurora-plant{filter:hue-rotate(173deg) drop-shadow(0 0 8px #9fdcff)}
+.v72-species.species-4 .aurora-plant{filter:hue-rotate(309deg) drop-shadow(0 0 8px #ddff8d)}
+.scene-options-v72 .size-option{min-height:43px}
+@media(max-width:680px){
+ .hero.cinematic-hero.world-dynamic-v72 .hero-backdrop{background:linear-gradient(180deg,#041b2c77 0%,#0523397d 37%,#071c35b5 82%),var(--v72-world) 47% 45%/cover no-repeat!important}
+ .scene-indicator-v72{top:12px;left:12px;font-size:10px;padding:6px 9px}
+ .companion-v72{min-height:112px;padding:8px 12px 8px 5px;gap:8px;border-radius:19px}
+ .companion-button{height:96px;width:92px;flex-basis:92px}.companion-talk span{font-size:calc(11px * var(--text-scale,1))}
+ .garden-feature-scene.v72-feature{height:275px!important}.garden-spotlight-v72{transform:translate(-50%,-50%) scale(.8)}
+ .garden-detail-v72{gap:9px;padding:13px}.garden-stage-v72{font-size:10px;padding:6px 8px}
+}
+@media(max-width:380px){.companion-button{width:78px;height:84px;flex-basis:78px}.companion-talk strong{font-size:calc(12px * var(--text-scale,1))}.garden-detail-v72{grid-template-columns:1fr}.garden-stage-v72{width:max-content}.scene-indicator-v72{top:8px;left:8px}}
+@media(prefers-reduced-motion:reduce){.companion-button img,.mascot-bounce-v72 img,.garden-spotlight-v72 img{animation:none!important}.garden-choose-v72{transition:none!important}}

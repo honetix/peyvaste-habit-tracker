@@ -1,0 +1,439 @@
+/* Peyvaste task-focus deck. Uses the Aurora tokens already on :root.
+   Optional view: pending scheduled habits only. No new task store. */
+
+.deck-entry{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 18px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb, var(--primary) 38%, var(--line));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary-soft) 88%, var(--surface)), var(--surface));
+}
+.deck-entry::before{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:0;
+  width:4px;
+  background:linear-gradient(180deg, var(--aurora-lime, #c1ff59), var(--aurora-teal, #13d7ca), var(--aurora-violet, #9164f4));
+}
+.deck-entry-copy{min-width:0;position:relative;z-index:1}
+.deck-entry-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--primary);
+  font-size:calc(11px * var(--text-scale, 1));
+  font-weight:700;
+  letter-spacing:0;
+}
+.deck-entry-copy strong{
+  display:block;
+  margin-top:2px;
+  font-family:var(--font-heading, Estedad, Vazirmatn, Tahoma, sans-serif);
+  font-size:calc(16px * var(--text-scale, 1));
+  font-weight:700;
+}
+.deck-entry-copy p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:calc(12.5px * var(--text-scale, 1));
+  line-height:1.7;
+}
+.deck-entry-count{
+  color:var(--ink) !important;
+  font-weight:700;
+}
+.deck-entry .btn{position:relative;z-index:1;flex:none}
+
+html.deck-open, html.deck-open body{overflow:hidden}
+.task-deck{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:flex;
+  flex-direction:column;
+  color:var(--ink);
+  background:
+    radial-gradient(920px 520px at 100% -12%, color-mix(in srgb, var(--aurora-teal, #13d7ca) 24%, transparent), transparent 62%),
+    radial-gradient(720px 520px at 0% 110%, color-mix(in srgb, var(--aurora-violet, #9164f4) 20%, transparent), transparent 58%),
+    var(--bg);
+  padding:
+    calc(8px + env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    calc(10px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  overscroll-behavior:none;
+}
+.task-deck-bar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+}
+.deck-back, .deck-tool{
+  min-height:44px;
+  border-radius:14px;
+  border:1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background:color-mix(in srgb, var(--surface) 78%, transparent);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:0 12px;
+  font-weight:700;
+  backdrop-filter:blur(10px);
+}
+.deck-back{font-size:calc(13px * var(--text-scale, 1))}
+.deck-back .ico{width:18px;height:18px}
+.deck-back{justify-self:start;max-width:100%}
+.deck-back-long,.deck-back-short{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck-back-short{display:none}
+.deck-pos{
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  font-weight:800;
+  font-size:calc(13px * var(--text-scale, 1));
+  white-space:nowrap;
+}
+.deck-tools{display:flex;gap:6px;justify-self:end}
+.deck-tool{
+  min-width:44px;
+  padding:0 10px;
+  color:var(--muted);
+  font-size:calc(12px * var(--text-scale, 1));
+}
+.deck-tool[aria-pressed="true"]{
+  color:var(--ink);
+  border-color:color-mix(in srgb, var(--primary) 60%, var(--line));
+  background:var(--primary-soft);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.deck-tool-ico{font-size:16px;line-height:1}
+.deck-level-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:2px 0 6px;
+  min-width:0;
+}
+.deck-level-kicker{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--muted);
+  font-size:calc(12px * var(--text-scale, 1));
+  font-weight:700;
+}
+.deck-levels{display:flex;gap:4px;flex:none}
+.deck-level{
+  min-height:36px;
+  padding:0 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:color-mix(in srgb, var(--surface) 82%, transparent);
+  color:var(--ink);
+  font-weight:800;
+}
+.deck-level.on{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:var(--primary);
+}
+.deck-date{
+  margin:8px 0 0;
+  text-align:center;
+  font-family:var(--font-display, Lalezar, Estedad, Vazirmatn, Tahoma, sans-serif);
+  font-weight:400;
+  font-size:clamp(28px, 8vw, 46px);
+  line-height:1.25;
+  letter-spacing:0;
+  color:var(--ink);
+}
+.task-deck-stage{
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  outline:none;
+  overflow:hidden;
+  touch-action:none;
+  overscroll-behavior:none;
+  perspective:980px;
+  padding:6px 0 4px;
+}
+.deck-gadget{
+  position:relative;
+  width:100%;
+  max-width:640px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:1;
+}
+.deck-gadget::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:6%;
+  right:6%;
+  top:-28px;
+  bottom:-6px;
+  border-radius:36px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 55%, transparent), transparent 42%, color-mix(in srgb, var(--primary) 8%, transparent));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.task-deck-stage:focus-visible{outline:none}
+.task-deck-stage:focus-visible .task-card.is-current{
+  outline:3px solid var(--primary);
+  outline-offset:4px;
+}
+.task-deck-track{
+  --p:0;
+  --tilt:1;
+  position:relative;
+  z-index:1;
+  width:100%;
+  margin:0;
+  overflow:hidden;
+  touch-action:none;
+}
+.task-deck-track.is-dragging{user-select:none}
+.task-card{
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:16px 16px 14px;
+  border-radius:26px;
+  background-color:#fffdf8;
+  background-image:linear-gradient(180deg, #ffffff 0%, #f3fbfb 100%);
+  border:1px solid #9ec9cc;
+  color:#122d3d;
+  box-shadow:0 22px 46px rgba(8, 40, 48, .18), inset 0 1px 0 #ffffff;
+  touch-action:none;
+  pointer-events:none;
+  overflow:hidden;
+}
+:root[data-appearance="night"] .task-card{
+  background-color:#1a4662;
+  background-image:linear-gradient(180deg, #24567a 0%, #14344c 100%);
+  border-color:#7fd4cc;
+  color:#f4feff;
+  box-shadow:0 24px 48px rgba(0, 0, 0, .46), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.task-card.is-current{
+  pointer-events:auto;
+  box-shadow:0 26px 54px rgba(8, 40, 48, .22), 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+:root[data-appearance="night"] .task-card.is-current{
+  box-shadow:0 28px 56px rgba(0, 0, 0, .5), 0 0 0 1px #8ef0e4;
+}
+.task-deck-track.is-dragging .task-card{transition:none}
+.task-done,.deck-back,.deck-tool,.deck-step,.deck-level{touch-action:manipulation}
+.task-face{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;width:100%}
+.task-face-copy{min-width:0;flex:1;text-align:start}
+.task-card.is-current .task-scroll{min-height:0;overflow:auto}
+.task-scroll{
+  flex:1;
+  min-height:0;
+  overscroll-behavior:contain;
+  touch-action:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:8px;
+}
+.task-scroll.can-scroll{touch-action:pan-y;justify-content:flex-start}
+.task-card.is-prev h2,
+.task-card.is-next h2{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.task-kicker{
+  margin:0;
+  color:var(--muted);
+  font-size:calc(12px * var(--text-scale, 1));
+  font-weight:700;
+}
+.task-emoji{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  font-size:22px;
+  flex:none;
+  background:color-mix(in srgb, var(--primary-soft) 70%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--rc-h, var(--primary)) 35%, var(--line));
+}
+.task-card h2{
+  margin:0;
+  text-align:start;
+  font-size:clamp(20px, 4.6vw, 28px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.task-routine{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:8px;
+  color:inherit;
+  font-weight:700;
+}
+.task-rc{
+  width:10px;
+  height:10px;
+  border-radius:99px;
+  background:var(--rc-h, var(--primary));
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--rc-h, var(--primary)) 18%, transparent);
+  flex:none;
+}
+.task-target{
+  margin:8px 0 0;
+  width:min(100%, 420px);
+  padding:12px 14px;
+  border-radius:16px;
+  background:color-mix(in srgb, var(--primary-soft) 78%, #ffffff);
+  border:1px solid color-mix(in srgb, var(--primary) 28%, var(--line));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:2px;
+}
+:root[data-appearance="night"] .task-target{
+  background:rgba(8, 28, 40, .45);
+  border-color:rgba(143, 240, 228, .45);
+}
+.task-target span{color:var(--muted);font-size:calc(12px * var(--text-scale, 1));font-weight:700}
+.task-target strong{font-size:calc(18px * var(--text-scale, 1));font-weight:800}
+.task-target small{color:var(--muted)}
+.task-desc{margin:4px 0 0;width:min(100%, 40ch);color:inherit;opacity:.78;line-height:1.8;text-align:center}
+.task-days{
+  margin:0;
+  color:inherit;
+  opacity:.75;
+  text-align:center;
+  font-size:calc(12px * var(--text-scale, 1));
+}
+.task-done{margin-top:8px;width:min(100%, 420px);align-self:center;min-height:48px;flex:none}
+.task-deck-nav{
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:10px;
+}
+.deck-step{
+  min-height:48px;
+  min-width:108px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:0 12px;
+}
+.deck-step:disabled{opacity:.38}
+.task-single-hint{
+  margin:8px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:calc(12.5px * var(--text-scale, 1));
+}
+.task-empty{
+  width:min(440px, 100%);
+  margin:auto;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+}
+.task-empty img{
+  width:min(150px, 36vw);
+  height:auto;
+  filter:drop-shadow(0 16px 18px rgba(3, 20, 40, .28));
+}
+.task-empty h2{margin:8px 0 0;font-size:clamp(22px, 5vw, 32px)}
+.task-empty p{margin:0;color:var(--muted);max-width:36ch;line-height:1.85}
+.task-empty .btn{margin-top:10px;min-width:200px}
+.deck-sr{
+  position:absolute !important;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (max-width: 720px){
+  .deck-entry{flex-direction:column;align-items:stretch;margin-bottom:8px}
+  .deck-entry .btn{width:100%}
+  .task-deck-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"back tools" "pos pos";row-gap:4px}
+  .deck-back{grid-area:back}
+  .deck-tools{grid-area:tools}
+  .deck-pos{grid-area:pos;justify-self:center}
+  .deck-back-long{display:none}
+  .deck-back-short{display:inline}
+  .deck-tool-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .deck-tool{position:relative;min-width:44px;padding:0}
+  .deck-level-bar{align-items:stretch;flex-direction:column;gap:6px}
+  .deck-levels{width:100%}
+  .deck-level{flex:1}
+  .deck-step{min-width:84px;padding:0 8px}
+}
+@media (max-width: 390px){
+  .task-card{border-radius:18px;padding:10px 12px}
+  .task-emoji{width:36px;height:36px;font-size:18px}
+}
+@media (max-height: 740px){
+  .deck-date{font-size:clamp(22px, 6.4vw, 30px);margin-top:4px}
+  .task-card{padding:12px 12px 10px;border-radius:20px}
+  .task-empty img{width:72px}
+  .deck-gadget::before{top:-16px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .task-deck-track{--tilt:0}
+  .task-card{transition:none !important}
+}
+html[data-reduce-motion="true"] .task-deck-track{--tilt:0}
+html[data-reduce-motion="true"] .task-card{transition:none !important}
+
+@media (prefers-contrast: more){
+  .task-card, .deck-back, .deck-tool, .deck-step{border-width:2px}
+}

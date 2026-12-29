@@ -1,0 +1,39 @@
+/* Peyvaste 8.6.4-r14-1 — softer UI, time-based theme, neutral Iran motif, sounds UI */
+/* ---------- neutral Iranian motif (8-point Persian star / shamseh) instead of any flag ---------- */
+.iran-motif{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='22' height='22' rx='2' fill='%23d9b45a' stroke='%23a07a1f' stroke-width='1.4'/%3E%3Crect x='9' y='9' width='22' height='22' rx='2' transform='rotate(45 20 20)' fill='%23e8c874' stroke='%23a07a1f' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='20' r='6.2' fill='%231a8f8a' stroke='%23f6e7b8' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%23f6e7b8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.palette-dot.palette-iran,:root[data-accent="iran"] .palette-dot.palette-iran{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='22' height='22' rx='2' fill='%23d9b45a' stroke='%23a07a1f' stroke-width='1.4'/%3E%3Crect x='9' y='9' width='22' height='22' rx='2' transform='rotate(45 20 20)' fill='%23e8c874' stroke='%23a07a1f' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='20' r='6.2' fill='%231a8f8a' stroke='%23f6e7b8' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%23f6e7b8'/%3E%3C/g%3E%3C/svg%3E") center/118% no-repeat,radial-gradient(circle,#fff7df,#f1dfa8)!important;box-shadow:0 0 0 1.5px #c9a227!important}
+
+/* ---------- theme: time-based option ---------- */
+.theme-setting .appearance-options{flex-wrap:wrap}
+.theme-time-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.theme-time-field{flex:1 1 140px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:color-mix(in srgb,currentColor 5%,transparent)!important;color:inherit;font-weight:700;font-size:.92em}
+.theme-time-field input{font:inherit;font-weight:700;border:0!important;background:transparent!important;color:inherit!important;box-shadow:none;color-scheme:light;min-height:36px;direction:ltr;min-width:0;max-width:7.5em}
+.theme-time-now{margin-top:8px!important}
+
+/* ---------- sound pickers: wrap nicely, comfortable targets ---------- */
+.sound-picker.sp-settings{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.sound-picker.sp-settings .sp-opt{min-height:44px}
+.mx-seg:has(> [data-mind="ambient"]){border-radius:22px;flex-wrap:wrap}
+
+/* ---------- softer, calmer feel (all themes) ---------- */
+:root{--radius:26px;--r14-ease:cubic-bezier(.22,.8,.3,1)}
+main .card,.mx-card,.appearance-setting{border-radius:var(--radius)}
+main .card{border-color:color-mix(in srgb,var(--line,#dde) 70%,transparent)!important}
+:root[data-appearance="day"] main .card{box-shadow:0 10px 30px -18px rgba(30,50,70,.22),0 1px 2px rgba(30,50,70,.04)}
+:root[data-appearance="night"] main .card{box-shadow:0 12px 34px -20px rgba(0,0,0,.6)}
+main .content-stack{gap:calc(20px * var(--ui-scale,1))}
+.helper,main .card p{line-height:1.85}
+.aurora-hero-corner{display:none!important}
+/* gentle press + hover feedback (transform/opacity only, no layout) */
+:where(main,.mx-layer,.modal) :where(.btn,.size-option,.sp-opt,.filter-chip,.day-chip,.preset-pill,.mx-ghost,.mx-primary){transition:transform .18s var(--r14-ease),background-color .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease}
+:where(main,.mx-layer,.modal) :where(.btn,.size-option,.sp-opt,.filter-chip,.day-chip,.preset-pill,.mx-ghost,.mx-primary):active:not(:disabled){transform:scale(.975)}
+:where(main,.mx-layer) :where(.size-option,.sp-opt){border-radius:16px}
+:where(main,.mx-layer,.modal) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:16px}
+:where(main,.mx-layer,.modal) :where(input,select,textarea):focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#1f8a7a) 32%,transparent)!important}
+.mobile-nav{border-radius:24px 24px 0 0}
+.mobile-nav button{transition:color .2s ease,background-color .2s ease}
+@media (prefers-reduced-motion:reduce){:where(main,.mx-layer,.modal) :where(.btn,.size-option,.sp-opt,.filter-chip,.day-chip,.preset-pill,.mx-ghost,.mx-primary){transition:none}:where(main,.mx-layer,.modal) :where(.btn,.size-option,.sp-opt):active:not(:disabled){transform:none}}
+:root[data-reduce-motion="true"] :where(main,.mx-layer,.modal) :where(.btn,.size-option,.sp-opt,.filter-chip,.day-chip,.preset-pill,.mx-ghost,.mx-primary){transition:none}
+/* theme switches fade softly instead of snapping (only the page colours, once) */
+@media (prefers-reduced-motion:no-preference){:root.r14-theme-fade body,:root.r14-theme-fade main .card{transition:background-color .5s ease,color .5s ease,border-color .5s ease}}
+:root[data-appearance="night"] .theme-time-field input{color-scheme:dark}

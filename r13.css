@@ -1,0 +1,142 @@
+/* Peyvaste 8.6.3 (r13) — «شیشه‌ای» as WATER over the Persepolis griffin (day / night photos).
+   Images load only when the glass material is on screen (CSS background), are cached by the SW on first use,
+   and nothing animates continuously. */
+:root[data-appearance] .task-deck[data-material="glass"]{
+  background:url("data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBgCdASoYACsAPrFGn0mnI6MhMBVdUOAWCUAAHntz1PjMkW986sSrNqJIkJ8BmVY8VYhf0wbGGB2wAMqhIdUorpCwIjTCOe2x8cD/c2o7Myh20NNK1RSJaOm/HRvwIGj0TzPkuYowC8AUcxWkE1ZV+2fB5TKYpQXFR93H00PaUbo03tKP4CX3PJg5UajWmZHjbSyhWOIKLM4oTDkvjNqE8zCbbNe+1xsvkAAA") 50% 60%/cover no-repeat,#c9b48f!important;
+}
+/* Peyvaste 8.6.3 (r13) — «شیشه‌ای» as WATER over the Persepolis griffin (day / night photos).
+   Images load only when the glass material is on screen (CSS background), are cached by the SW on first use,
+   and nothing animates continuously. */
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]{
+  background:url("data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBQCdASoYACsAPqFAmUmxJCKkOrmYAiAUCWMAqPQuivetQWzxhalMc2FWI394e3bRfcH3UAAA/vSVjVdJHKvWie+g+LlFJjdN3t8RrW4mlnfDsbBG6QN2a6WlvNgCRyqWxZpAeEdVLVZWotnk2GbdLjJYpUkv2EnMjq2Bj6Nbob0skCgAAA==") 50% 60%/cover no-repeat,#0b1733!important;
+}
+/* sharp photo layer (static, own compositor layer) */
+:root[data-appearance] .task-deck[data-material="glass"]::before{
+  content:'';display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background-color:transparent;background-repeat:no-repeat;background-position:50% 62%;background-size:cover;
+  background-image:url("./art/glass/griffin-day-934.jpg");background-image:-webkit-image-set(url("./art/glass/griffin-day-720.jpg") 1x,url("./art/glass/griffin-day-934.jpg") 2x);background-image:image-set(url("./art/glass/griffin-day-720.avif") type("image/avif") 1x,url("./art/glass/griffin-day-934.avif") type("image/avif") 2x,url("./art/glass/griffin-day-720.webp") type("image/webp") 1x,url("./art/glass/griffin-day-934.webp") type("image/webp") 2x,url("./art/glass/griffin-day-720.jpg") type("image/jpeg") 1x,url("./art/glass/griffin-day-934.jpg") type("image/jpeg") 2x);
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]::before{background-image:url("./art/glass/griffin-night-934.jpg");background-image:-webkit-image-set(url("./art/glass/griffin-night-720.jpg") 1x,url("./art/glass/griffin-night-934.jpg") 2x);background-image:image-set(url("./art/glass/griffin-night-720.avif") type("image/avif") 1x,url("./art/glass/griffin-night-934.avif") type("image/avif") 2x,url("./art/glass/griffin-night-720.webp") type("image/webp") 1x,url("./art/glass/griffin-night-934.webp") type("image/webp") 2x,url("./art/glass/griffin-night-720.jpg") type("image/jpeg") 1x,url("./art/glass/griffin-night-934.jpg") type("image/jpeg") 2x);}
+/* scrims behind the deck chrome (title, date row, bottom toolbar) */
+:root[data-appearance] .task-deck[data-material="glass"]::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(28,22,10,.42),rgba(28,22,10,0) 22%),linear-gradient(0deg,rgba(28,22,10,.40),rgba(28,22,10,0) 20%);
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]::after{background:linear-gradient(180deg,rgba(2,6,22,.55),rgba(2,6,22,0) 22%),linear-gradient(0deg,rgba(2,6,22,.55),rgba(2,6,22,0) 20%)}
+/* wide screens: whole portrait photo at full height, centred on the griffin; edges melt into a blurred fill */
+@media (min-aspect-ratio:4/5){
+  :root[data-appearance] .task-deck[data-material="glass"]::before{background-size:auto 100%;background-position:50% 50%;
+    -webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 28vh),#000 calc(50% - 21vh),#000 calc(50% + 21vh),transparent calc(50% + 28vh));
+    mask-image:linear-gradient(90deg,transparent calc(50% - 28vh),#000 calc(50% - 21vh),#000 calc(50% + 21vh),transparent calc(50% + 28vh));}
+  :root[data-appearance] .task-deck[data-material="glass"]{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.18)),url("data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBgCdASoYACsAPrFGn0mnI6MhMBVdUOAWCUAAHntz1PjMkW986sSrNqJIkJ8BmVY8VYhf0wbGGB2wAMqhIdUorpCwIjTCOe2x8cD/c2o7Myh20NNK1RSJaOm/HRvwIGj0TzPkuYowC8AUcxWkE1ZV+2fB5TKYpQXFR93H00PaUbo03tKP4CX3PJg5UajWmZHjbSyhWOIKLM4oTDkvjNqE8zCbbNe+1xsvkAAA") 50% 55%/cover no-repeat,#c9b48f!important}
+  :root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.18)),url("data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBQCdASoYACsAPqFAmUmxJCKkOrmYAiAUCWMAqPQuivetQWzxhalMc2FWI394e3bRfcH3UAAA/vSVjVdJHKvWie+g+LlFJjdN3t8RrW4mlnfDsbBG6QN2a6WlvNgCRyqWxZpAeEdVLVZWotnk2GbdLjJYpUkv2EnMjq2Bj6Nbob0skCgAAA==") 50% 55%/cover no-repeat,#0b1733!important}
+}
+/* deck chrome: white glowing text over the photo */
+:root[data-appearance] .task-deck[data-material="glass"] .deck-heading h1{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.45)!important}
+
+/* ---------- the water cards ---------- */
+:root[data-appearance] .task-deck[data-material="glass"]{
+  --gw-ink:#fff;
+  --glass-ink:#fff;--glass-secondary:#fff;--glass-edge:rgba(255,255,255,.72);--glass-shadow:rgba(10,20,30,.35);--glass-rim:rgba(255,255,255,.30);
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"]{--glass-rim:rgba(160,200,255,.22);--glass-edge:rgba(190,220,255,.55);--glass-shadow:rgba(0,0,10,.5);
+}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card{
+  background:radial-gradient(130% 55% at 18% -8%,rgba(255,255,255,.26),rgba(255,255,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(190,235,255,.18),rgba(190,235,255,0) 70%),
+    linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)),
+    linear-gradient(165deg,rgba(26,50,64,.30),rgba(18,42,58,.25) 48%,rgba(28,58,74,.31))!important;color:#fff!important;border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -14px 26px -18px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 34px -16px rgba(10,20,30,.35)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-card{
+  background:radial-gradient(130% 55% at 18% -8%,rgba(200,225,255,.18),rgba(200,225,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(120,180,255,.14),rgba(120,180,255,0) 70%),
+    linear-gradient(rgba(190,215,255,.06),rgba(190,215,255,.06)),
+    linear-gradient(165deg,rgba(8,20,52,.30),rgba(6,16,44,.25) 48%,rgba(14,34,78,.31))!important;color:#fff!important;border:1px solid rgba(190,220,255,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -14px 26px -18px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 34px -16px rgba(0,0,10,.5)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* frosted: the card in front blurs what is behind it */
+:root[data-appearance] .task-deck[data-material="glass"] .task-card.is-current{backdrop-filter:blur(6px) saturate(1.15)!important;-webkit-backdrop-filter:blur(6px) saturate(1.15)!important}
+@media (pointer:coarse) and (max-width:700px){ :root[data-appearance] .task-deck[data-material="glass"] .task-card.is-current{backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important} }
+:root[data-appearance] .task-deck[data-material="glass"] .task-card :is(h2,.task-target strong,.task-target,.task-day-note,.task-note-btn){color:#fff!important;text-shadow:0 0 1px rgba(4,12,20,.95),0 0 4px rgba(4,12,20,.8),0 1px 9px rgba(4,12,20,.6),0 0 16px rgba(255,255,255,.38)!important}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-card :is(h2,.task-target strong,.task-target,.task-day-note,.task-note-btn){color:#fff!important;text-shadow:0 0 1px rgba(0,0,20,.9),0 0 4px rgba(0,0,20,.75),0 1px 8px rgba(0,0,20,.6),0 0 16px rgba(200,225,255,.5)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-note-btn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(16,38,52,.24),rgba(16,38,52,.32))!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-note-btn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-note-btn .ico{color:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+:root[data-appearance] .task-deck[data-material="glass"] .task-card .task-emoji{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+/* the done button: a clear water drop with white glowing label */
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(16,38,52,.30),rgba(16,38,52,.40))!important;color:#fff!important;border:1px solid rgba(255,255,255,.75)!important;text-shadow:0 0 1px rgba(4,12,20,.95),0 0 4px rgba(4,12,20,.8),0 1px 9px rgba(4,12,20,.6),0 0 16px rgba(255,255,255,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -6px 12px -6px rgba(255,255,255,.4),0 6px 16px -6px rgba(0,0,0,.45)!important}
+/* the done button: a clear water drop with white glowing label */
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-done.btn-primary{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(16,38,52,.30),rgba(16,38,52,.40))!important;color:#fff!important;border:1px solid rgba(255,255,255,.75)!important;text-shadow:0 0 1px rgba(0,0,20,.9),0 0 4px rgba(0,0,20,.75),0 1px 8px rgba(0,0,20,.6),0 0 16px rgba(200,225,255,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -6px 12px -6px rgba(255,255,255,.4),0 6px 16px -6px rgba(0,0,0,.45)!important}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .task-done.btn-primary{background:linear-gradient(180deg,rgba(200,225,255,.20),rgba(200,225,255,.06))!important;color:#fff!important}
+:root[data-appearance] .task-deck[data-material="glass"] .task-done.btn-primary .ico{color:#fff!important}
+/* list view rows: same water */
+:root[data-appearance] .task-deck[data-material="glass"] .deck-list-row[data-hue]{background:radial-gradient(130% 55% at 18% -8%,rgba(255,255,255,.26),rgba(255,255,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(190,235,255,.18),rgba(190,235,255,0) 70%),
+    linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)),
+    linear-gradient(165deg,rgba(26,50,64,.30),rgba(18,42,58,.25) 48%,rgba(28,58,74,.31))!important;border-color:rgba(255,255,255,.72)!important;color:#fff}
+/* list view rows: same water */
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .deck-list-row[data-hue]{background:radial-gradient(130% 55% at 18% -8%,rgba(200,225,255,.18),rgba(200,225,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(120,180,255,.14),rgba(120,180,255,0) 70%),
+    linear-gradient(rgba(190,215,255,.06),rgba(190,215,255,.06)),
+    linear-gradient(165deg,rgba(8,20,52,.30),rgba(6,16,44,.25) 48%,rgba(14,34,78,.31))!important;border-color:rgba(190,220,255,.55)!important;color:#fff}
+:root[data-appearance] .task-deck[data-material="glass"] .deck-list-copy :is(strong,small,.deck-list-target){color:#fff!important;text-shadow:0 0 1px rgba(4,12,20,.95),0 0 4px rgba(4,12,20,.8),0 1px 9px rgba(4,12,20,.6),0 0 16px rgba(255,255,255,.38)!important}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .deck-list-copy :is(strong,small,.deck-list-target){color:#fff!important;text-shadow:0 0 1px rgba(0,0,20,.9),0 0 4px rgba(0,0,20,.75),0 1px 8px rgba(0,0,20,.6),0 0 16px rgba(200,225,255,.5)!important}
+
+:root[data-appearance] .task-deck[data-material="glass"] .deck-date,:root[data-appearance] .task-deck[data-material="glass"] .deck-date b,:root[data-appearance] .task-deck[data-material="glass"] .deck-pending-count{color:#fff!important;text-shadow:0 0 2px rgba(6,16,26,.85),0 1px 5px rgba(6,16,26,.6),0 0 12px rgba(255,255,255,.3)!important}
+:root[data-appearance] .task-deck[data-material="glass"] .deck-list-row[data-hue]{background:radial-gradient(130% 55% at 18% -8%,rgba(255,255,255,.26),rgba(255,255,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(190,235,255,.18),rgba(190,235,255,0) 70%),
+    linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)),
+    linear-gradient(165deg,rgba(26,50,64,.30),rgba(18,42,58,.25) 48%,rgba(28,58,74,.31))!important}
+:root[data-appearance] .task-deck[data-material="glass"][data-tone="night"] .deck-list-row[data-hue]{background:radial-gradient(130% 55% at 18% -8%,rgba(200,225,255,.18),rgba(200,225,255,0) 58%),
+    radial-gradient(80% 45% at 88% 104%,rgba(120,180,255,.14),rgba(120,180,255,0) 70%),
+    linear-gradient(rgba(190,215,255,.06),rgba(190,215,255,.06)),
+    linear-gradient(165deg,rgba(8,20,52,.30),rgba(6,16,44,.25) 48%,rgba(14,34,78,.31))!important}
+
+/* ---------- r13: done (~90%) + icon-only note (~10%) on one row, all materials ---------- */
+:root[data-appearance] .task-deck .task-card.is-current{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr) auto;column-gap:8px;row-gap:12px;align-content:stretch}
+:root[data-appearance] .task-deck .task-card.is-current > .task-scroll{grid-column:1/-1;grid-row:1}
+:root[data-appearance] .task-deck .task-card.is-current > .task-done{grid-column:1;grid-row:2;align-self:end;width:100%;min-width:0;min-height:52px;margin:0 0 3px;white-space:nowrap}
+:root[data-appearance] .task-deck .task-card.is-current > .task-note-btn{grid-column:2;grid-row:2;align-self:end;width:44px;min-width:44px;height:48px;min-height:44px;margin:0 0 5px;padding:0;gap:0;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:13px;font-size:0;line-height:1;overflow:hidden;justify-content:center;align-items:center}
+:root[data-appearance] .task-deck .task-card.is-current > .task-note-btn > :is(.ico,svg,span){display:none!important}
+:root[data-appearance] .task-deck .task-card.is-current > .task-note-btn::after{content:"\270F\FE0F+";font:600 15px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",var(--font-body,Vazirmatn),sans-serif;letter-spacing:-1px;white-space:nowrap;direction:ltr}
+:root[data-appearance] .task-deck .task-card.is-current > .task-note-btn[data-has-note="1"]::after{content:"\270F\FE0F"}
+:root[data-appearance] .task-deck .task-card.is-current > .task-note-btn:only-of-type{grid-column:1/-1;width:auto}
+
+/* ---------- r13: glass mode, every other button gets the same frosted-water look ---------- */
+:root[data-material="glass"]{
+  --gb-fill:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 46%),linear-gradient(165deg,rgba(26,52,68,.80),rgba(20,44,60,.77));
+  --gb-fill-on:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),linear-gradient(165deg,rgba(18,62,84,.90),rgba(14,50,72,.88));
+  --gb-primary:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 46%),linear-gradient(165deg,rgba(10,84,104,.86),rgba(8,66,86,.84));
+  --gb-danger:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 46%),linear-gradient(165deg,rgba(128,32,44,.78),rgba(104,24,36,.76));
+  --gb-edge:rgba(255,255,255,.62);
+  --gb-glow:0 0 1px rgba(4,12,20,.9),0 0 4px rgba(4,12,20,.6),0 0 12px rgba(255,255,255,.32);
+}
+:root[data-material="glass"][data-appearance="night"]{
+  --gb-fill:linear-gradient(180deg,rgba(200,225,255,.14),rgba(200,225,255,0) 46%),linear-gradient(165deg,rgba(40,64,110,.42),rgba(24,44,90,.38));
+  --gb-fill-on:linear-gradient(180deg,rgba(200,225,255,.12),rgba(200,225,255,0) 50%),linear-gradient(165deg,rgba(40,72,132,.78),rgba(30,58,112,.76));
+  --gb-primary:linear-gradient(180deg,rgba(200,225,255,.16),rgba(200,225,255,0) 46%),linear-gradient(165deg,rgba(20,110,130,.62),rgba(14,86,110,.58));
+  --gb-danger:linear-gradient(180deg,rgba(255,200,210,.12),rgba(255,200,210,0) 46%),linear-gradient(165deg,rgba(150,40,60,.62),rgba(120,30,48,.58));
+  --gb-edge:rgba(190,220,255,.50);
+  --gb-glow:0 0 1px rgba(0,0,20,.9),0 0 4px rgba(0,0,20,.6),0 0 12px rgba(200,225,255,.4);
+}
+:root[data-material="glass"] :is(.btn,.icon-btn,.btn-mini,.btn-outline,.btn-soft,.mx-ghost,.mx-primary,.mx-tag,.mx-icon,.mx-toggle,.sx-btn,.sx-submit,.nav-btn,.mobile-nav button,.size-option,.filter-chip,.day-chip,.preset-pill,.day-preset,.energy-option-v8,.hero-cta,.coach-apply-v8,.ti-btn,.xr-ibtn,.sp-opt,.hv-opt,.hm-close,.ti-close,.support-side,.rc-auto,.theme-toggle,.active-switch,.companion-button,.garden-choose-v72,.deck-tool,.deck-step,.deck-level,.deck-tip-btn,.deck-view-toggle,.deck-today-btn,.deck-mind-btn,.deck-menu-btn,.deck-dash-btn,.deck-add-btn,.deck-add-routine,.deck-list-open,.deck-materials button,.deck-nav-menu button,button[role="tab"]):not(.task-done):not(.task-note-btn){
+  background:var(--gb-fill)!important;color:#fff!important;border:1px solid var(--gb-edge)!important;border-radius:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px -6px rgba(0,0,0,.35)!important;text-shadow:var(--gb-glow)!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);min-height:40px;
+}
+@media (pointer:coarse) and (max-width:700px){:root[data-material="glass"] :is(.btn,.icon-btn,.btn-mini,.btn-outline,.btn-soft,.mobile-nav button,.size-option,.filter-chip,.day-chip,.preset-pill,.deck-tool,.deck-step,.deck-level){-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}}
+:root[data-material="glass"] :is(.btn,.icon-btn,.btn-mini,.btn-outline,.btn-soft,.mx-ghost,.mx-primary,.mx-tag,.mx-icon,.mx-toggle,.sx-btn,.sx-submit,.nav-btn,.mobile-nav button,.size-option,.filter-chip,.day-chip,.preset-pill,.day-preset,.energy-option-v8,.hero-cta,.coach-apply-v8,.ti-btn,.xr-ibtn,.sp-opt,.hv-opt,.hm-close,.ti-close,.support-side,.rc-auto,.theme-toggle,.active-switch,.companion-button,.garden-choose-v72,.deck-tool,.deck-step,.deck-level,.deck-tip-btn,.deck-view-toggle,.deck-today-btn,.deck-mind-btn,.deck-menu-btn,.deck-dash-btn,.deck-add-btn,.deck-add-routine,.deck-list-open,.deck-materials button,.deck-nav-menu button):not(.task-done):not(.task-note-btn) :is(span,b,strong,small,em,svg,.ico){color:inherit!important}
+/* selected / active states */
+:root[data-material="glass"] :is(.mobile-nav button,.size-option,.filter-chip,.day-chip,.preset-pill,.day-preset,.energy-option-v8,.sp-opt,.hv-opt,.deck-level,.deck-materials button,.mx-toggle,.theme-toggle,.active-switch,button[role="tab"]):is(.is-active,.active,.selected,.is-selected,.on,[aria-pressed="true"],[aria-selected="true"],[aria-current="page"],[aria-checked="true"]):not(.task-done):not(.task-note-btn){
+  background:var(--gb-fill-on)!important;border-color:rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 2px rgba(255,255,255,.28),0 4px 14px -6px rgba(0,0,0,.4)!important}
+/* primary and danger stay distinguishable */
+:root[data-material="glass"] :is(.btn-primary,.mx-primary,.sx-submit,.hero-cta,.coach-apply-v8,.is-primary,.deck-add-btn):not(.task-done):not(.task-note-btn):not(.x-r13){background:var(--gb-primary)!important;border-color:rgba(200,250,255,.8)!important}
+:root[data-material="glass"] :is(.sx-btn-danger,.btn-danger,.danger,.is-danger,.delete-link):not(.task-done):not(.task-note-btn):not(.x-r13){background:var(--gb-danger)!important;color:#fff!important;border:1px solid rgba(255,210,215,.7)!important;text-shadow:var(--gb-glow)!important;border-radius:13px}
+:root[data-material="glass"] :is(.btn,.icon-btn,.btn-mini,.btn-outline,.btn-soft,.mobile-nav button,.deck-tool):focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+:root[data-material="glass"] :is(.btn,.icon-btn,.btn-mini,.btn-outline,.btn-soft):disabled{opacity:.55}
+:root[data-material="glass"] button[role="tab"]{opacity:1!important}

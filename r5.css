@@ -1,0 +1,76 @@
+/* Peyvaste 8.4.19 — round 5: gold «انجام شد», sound picker, «پرتابی» pile, bottom-bar tools, mindfulness test page */
+
+/* ---------- 1. gold «انجام شد» ---------- */
+:root .task-deck:not([data-material="neon"]) .task-done.btn-primary,
+:root[data-appearance] .task-deck:not([data-material="neon"]) .task-done.btn-primary,
+:root[data-accent="iran"] .task-deck .task-done.btn-primary{
+  position:relative;overflow:hidden;isolation:isolate;border:0!important;
+  background:linear-gradient(180deg,#fbe9a6 0%,#f0cd62 22%,#dcaa2e 58%,#c48f1b 100%)!important;
+  color:#2d2103!important;text-shadow:0 1px 0 #fff3c47a;font-weight:800;
+  box-shadow:inset 0 1px 0 #fffbe6,inset 0 -2px 3px #8a5f0c55,0 4px 0 #8f6512,0 9px 16px -4px #6b4a0a66!important}
+:root .task-deck:not([data-material="neon"]) .task-done.btn-primary .ico,
+:root[data-accent="iran"] .task-deck .task-done.btn-primary .ico{color:#2d2103;stroke:currentColor}
+:root .task-deck:not([data-material="neon"]) .task-done.btn-primary::after,
+:root[data-accent="iran"] .task-deck .task-done.btn-primary::after{
+  content:'';position:absolute;inset:-20% auto -20% -40%;width:34%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#fffbea 45%,#ffffffd0 50%,#fffbea 55%,transparent);opacity:.55;
+  transform:translateX(-120%) skewX(-18deg);animation:gold-sheen 5.2s ease-in-out 1.2s infinite}
+@keyframes gold-sheen{0%,62%{transform:translateX(-140%) skewX(-18deg)}88%,100%{transform:translateX(560%) skewX(-18deg)}}
+:root .task-deck:not([data-material="neon"]) .task-done.btn-primary:hover:not(:disabled){filter:brightness(1.05) saturate(1.06)}
+:root .task-deck:not([data-material="neon"]) .task-done.btn-primary:active:not(:disabled){box-shadow:inset 0 1px 0 #fffbe6,inset 0 2px 5px #8a5f0c66,0 1px 0 #8f6512!important;transform:translateY(3px)!important}
+:root .task-deck .task-done.btn-primary:focus-visible{outline:3px solid #8f6512!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.task-deck .task-done.btn-primary::after{animation:none!important;display:none}}
+:root[data-reduce-motion="true"] .task-deck .task-done.btn-primary::after{animation:none!important;display:none}
+
+/* ---------- 2. sound picker ---------- */
+.sound-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.sound-picker .sp-opt{display:flex;align-items:center;gap:6px;min-height:42px;padding:6px 9px;border-radius:12px;font:650 12px/1.4 inherit;font-family:inherit;cursor:pointer;text-align:start;
+  border:1px solid var(--line,#ddd);background:var(--control,#f4f4f4);color:var(--control-text,var(--ink,#222))}
+.sound-picker .sp-ic{font-size:16px;line-height:1}
+.sound-picker .sp-lb{flex:1;min-width:0}
+.sound-picker .sp-play{font-size:9px;opacity:.45}
+.sound-picker .sp-opt[aria-checked="true"]{border-color:var(--primary,#2a7);background:var(--primary-soft,#e5f5ec);color:var(--ink,#123);box-shadow:inset 0 0 0 1px var(--primary,#2a7)}
+.sound-picker .sp-opt[aria-checked="true"] .sp-play{opacity:1;color:var(--primary,#2a7)}
+.sound-picker .sp-opt:focus-visible{outline:3px solid var(--primary,#2a7);outline-offset:2px}
+.deck-options.deck-hmenu .sound-picker .sp-opt{min-height:40px;border:1px solid var(--deck-line);background:transparent;color:var(--deck-ink);font-size:12px;padding:5px 8px}
+.deck-options.deck-hmenu .sound-picker .sp-opt[aria-checked="true"]{border-color:var(--deck-accent);background:color-mix(in srgb,var(--deck-accent) 12%,transparent);color:var(--deck-ink);box-shadow:inset 0 0 0 1px var(--deck-accent)}
+.deck-options.deck-hmenu .sound-picker .sp-opt[aria-checked="true"] .sp-play{color:var(--deck-accent)}
+.deck-hmenu .hm-seg2{grid-template-columns:1fr 1fr}
+.deck-options.deck-hmenu .hm-seg button[aria-checked="true"]{background:var(--deck-surface);color:var(--deck-accent);box-shadow:0 1px 4px #0000002a,inset 0 0 0 1px color-mix(in srgb,var(--deck-accent) 45%,transparent)}
+
+/* ---------- 3. «پرتابی» pile ---------- */
+.task-deck[data-layout="pile"] .task-deck-stage{touch-action:none}
+.task-deck[data-layout="pile"] .task-card{transition:none;cursor:grab;transform-origin:50% 60%;
+  box-shadow:inset 0 2px 1px var(--mat-shine),0 1px 0 var(--mat-edge),0 2px 0 var(--mat-depth),0 14px 26px -12px #14102366}
+.task-deck[data-layout="pile"] .task-card.is-grabbed{cursor:grabbing}
+.task-deck[data-layout="pile"] .task-card:not(.is-current) > :not(.deck-art){opacity:var(--reveal,0);transition:opacity .12s linear}
+.task-deck[data-layout="pile"] .task-card.is-current > *{opacity:1}
+.task-deck[data-layout="pile"] .pile-settling .task-card:not(.is-flying){transition:transform .34s cubic-bezier(.2,.8,.25,1),opacity .2s}
+.task-deck[data-layout="pile"] .task-card.is-flying{pointer-events:none}
+.task-deck[data-layout="pile"] .task-card.is-grabbed,.task-deck[data-layout="pile"] .task-card.is-flying{box-shadow:inset 0 2px 1px var(--mat-shine),0 30px 50px -18px #14102388,0 8px 18px -6px #1410234d}
+@media (prefers-reduced-motion:reduce){.task-deck[data-layout="pile"] .pile-settling .task-card{transition:none}}
+
+/* ---------- 4. bottom bar with ☰ and the mindfulness button ---------- */
+.task-deck .task-deck-nav.has-tools{gap:4px;justify-content:center;align-items:center;position:relative}
+.task-deck .task-deck-nav.has-tools .deck-nav-menu{display:contents}
+.task-deck .task-deck-nav.has-tools .deck-step{min-width:42px;width:42px}
+.task-deck .task-deck-nav.has-tools .deck-menu-btn,.task-deck .task-deck-nav.has-tools .deck-mind-btn{flex:none;width:42px;min-width:42px;height:40px;min-height:40px;margin:0;padding:0;display:grid;place-items:center;border-radius:13px;
+  color:var(--deck-ink);background:color-mix(in srgb,var(--deck-surface) 80%,transparent);border:1px solid var(--deck-line);box-shadow:0 1px 0 #ffffff40 inset,0 4px 12px -8px #0003;cursor:pointer}
+.task-deck .deck-mind-btn{color:var(--deck-accent)!important}
+.task-deck .deck-mind-btn:hover,.task-deck .deck-menu-btn:hover{background:color-mix(in srgb,var(--deck-accent) 10%,var(--deck-surface))}
+.task-deck .deck-mind-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--deck-accent) 70%,transparent);outline-offset:2px}
+.task-deck .deck-mind-btn .mind-glyph{width:22px;height:22px}
+.task-deck .task-deck-nav.has-tools .deck-options.deck-hmenu{top:auto;bottom:calc(100% + 10px);left:0;right:0;inset-inline:0;margin-inline:auto;
+  width:min(380px,calc(100vw - 16px));max-height:min(74vh,calc(100dvh - 140px - env(safe-area-inset-bottom)));transform-origin:bottom center;animation:hm-up .18s ease-out;z-index:120}
+@keyframes hm-up{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:420px){
+  .task-deck .task-deck-nav.has-tools{gap:3px}
+  .task-deck .task-deck-nav.has-tools .deck-step{min-width:36px;width:36px}
+  .task-deck .task-deck-nav.has-tools .deck-menu-btn,.task-deck .task-deck-nav.has-tools .deck-mind-btn{width:38px;min-width:38px;height:38px;min-height:38px;border-radius:12px}
+  .task-deck .task-deck-nav.has-tools .deck-view-toggle{padding-inline:8px;min-width:0}
+}
+@media (max-width:360px){.task-deck .task-deck-nav.has-tools .deck-view-toggle span{display:none}}
+@media (prefers-reduced-motion:reduce){.task-deck .task-deck-nav.has-tools .deck-options.deck-hmenu{animation:none}}
+:root[data-accent="iran"] .task-deck :is(.deck-menu-btn,.deck-mind-btn){background:color-mix(in srgb,var(--deck-surface) 88%,transparent)!important;border:1px solid var(--deck-line)!important}
+:root[data-accent="iran"] .task-deck .deck-mind-btn{color:#a8801f!important}
+:root[data-accent="iran"] .task-deck:where([data-tone="night"]) .deck-mind-btn{color:#f0cc6a!important}

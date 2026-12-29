@@ -1,0 +1,105 @@
+{
+  "name": "پیوسته | شفق استمرار",
+  "short_name": "پیوسته",
+  "description": "پیوسته؛ مربی استمرار شخصی، گزارش‌های هفتگی و ماهانه، باغ رشد و ثبت آفلاین",
+  "lang": "fa",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081F36",
+  "theme_color": "#0A454E",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "lifestyle",
+    "productivity",
+    "health"
+  ],
+  "shortcuts": [
+    {
+      "name": "تیک سریع کارهای امروز",
+      "short_name": "تیک سریع",
+      "description": "ثبت یک‌ضربه‌ای قدم‌های امروز، بی‌آنکه کل برنامه باز شود",
+      "url": "./?action=done",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "فقط قدم بعدی",
+      "short_name": "قدم بعدی",
+      "description": "حالت کم‌حواس‌پرتی: فقط قدم بعدی را نشان بده",
+      "url": "./?action=next",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "شروع تمرکز",
+      "short_name": "تمرکز",
+      "description": "تایمر تمرکز (پومودورو) برای روتین بعدی",
+      "url": "./?action=focus",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "یادداشت یک‌خطی امروز",
+      "short_name": "یادداشت امروز",
+      "description": "حال امروز و یک خط یادداشت",
+      "url": "./?action=journal",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "روتین جدید",
+      "short_name": "روتین جدید",
+      "description": "ساخت یک روتین تازه",
+      "url": "./?action=new",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

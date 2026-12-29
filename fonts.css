@@ -1,0 +1,35 @@
+/* تایپوگرافی پیوسته — فونت‌های محلی (OFL)، بدون CDN تا آفلاین کار کند */
+@font-face{font-family:"Vazirmatn";src:url("./fonts/Vazirmatn-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazir";src:url("./fonts/Vazir-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazir";src:url("./fonts/Vazir-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Estedad";src:url("./fonts/Estedad-Bold.woff2") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Lalezar";src:url("./fonts/Lalezar-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+ --font-body:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;
+ --font-heading:"Estedad","Vazirmatn",Tahoma,sans-serif;
+ --font-display:"Lalezar","Estedad","Vazirmatn",Tahoma,sans-serif;
+ --font-num:"Vazirmatn",Tahoma,sans-serif;
+ font-family:var(--font-body);
+}
+html,body,#app{font-family:var(--font-body);line-height:1.75;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+/* تیترها و عنوان کارت‌ها: استعداد، محکم و خوانا */
+h1,h2,h3,h4,.page-title,.section-head h2,.section-head h3,.routine-header-title,.history-heading,.card h3,.template-card h3,.level-card h3,.garden-card h3,.focus-launch-copy h3,.modal h2,.modal h3{font-family:var(--font-heading);font-weight:700;letter-spacing:0;line-height:1.5}
+/* برند و هیرو: لاله‌زار، نمایشی و گرم — فقط در اندازه‌های بزرگ */
+.brand-name,.hero h1,.hero h2,.aurora-hero h1,.aurora-hero h2,.hero-text h1,.hero-text h2,.app-loading{font-family:var(--font-display);font-weight:400;letter-spacing:0;line-height:1.45}
+.hero-eyebrow,.eyebrow-chip,.brand-sub{font-family:var(--font-body);font-weight:600}
+/* اعداد، تایمر و آمار: وزیرمتن با ارقام هم‌عرض تا هنگام شمارش نلرزد */
+.stat-value,.weekly-score,.schedule-time,.step-num,.focus-ring-inner,.progress-ring,.progress-inline,.level-top{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.stat-value,.weekly-score,.focus-ring-inner{font-weight:800}
+/* دکمه‌ها و ناوبری: وزیرمتن نیمه‌ضخیم */
+.btn,.btn-primary,.btn-soft,.btn-mini,.nav-btn,.mobile-nav button,.hero-cta,.active-pill,.filter-row button{font-family:var(--font-body);font-weight:600;letter-spacing:0}
+/* نقل‌قول و یادداشت‌ها: وزیرمتن سبک‌تر با فاصلهٔ خط بیشتر برای حس آرام */
+.quote-card p,.quote-card blockquote,.daily-notes,.note-input,.history-notes,.sidebar-tip,.empty-state p{font-family:var(--font-body);font-weight:400;line-height:1.95}
+.quote-card p,.quote-card blockquote{font-weight:500}
+/* هیرو سینمایی؛ فاصلهٔ حروف منفی اتصال حروف فارسی را خراب می‌کند */
+.cinematic-hero h2,.aurora-hero h2,.hero h2,.cinematic-hero h1{font-family:var(--font-display);font-weight:400;letter-spacing:0}
+.cinematic-hero h2 em,.aurora-hero h2 em{font-family:inherit}
+/* v8.1 UI جدید: تاریخچه، چیپ‌ها، متریک‌ها */
+.mobile-brand-top,.brand-mark{font-family:var(--font-display);font-weight:400}
+.cal-day,.history-grid,.pct-legend,.hero-metrics,.stat-label,.status-badge{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.filter-chip,.eyebrow-chip,.mobile-nav,.mobile-nav *{font-family:var(--font-body)}

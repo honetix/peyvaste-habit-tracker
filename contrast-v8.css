@@ -1,0 +1,154 @@
+/* Peyvaste 8.0 • readability pass. This layer runs after all earlier visual themes.
+   Keep vivid aurora gradients on art/CTA; use dark surfaces with bright type for content. */
+:root[data-theme="dark"] {
+  --pv-contrast-panel: #0b2939;
+  --pv-contrast-panel-active: #153b48;
+  --pv-contrast-foreground: #f1ffff;
+  --pv-contrast-secondary: #c4dfe5;
+  --pv-contrast-outline: #3d7885;
+}
+@media (prefers-color-scheme:dark) {
+  :root[data-theme="auto"] {
+    --pv-contrast-panel: #0b2939;
+    --pv-contrast-panel-active: #153b48;
+    --pv-contrast-foreground: #f1ffff;
+    --pv-contrast-secondary: #c4dfe5;
+    --pv-contrast-outline: #3d7885;
+  }
+}
+/* The old routine list and the 3-level cards retained pure white backgrounds.
+   This created white-on-white text in dark mode — fix those exact surfaces. */
+:root[data-theme="dark"] .clickable-row,
+:root[data-theme="dark"] .phase,
+:root[data-theme="dark"] .routine-strip,
+:root[data-theme="dark"] .clickable-row.current-routine {
+  background: var(--pv-contrast-panel) !important;
+  color: var(--pv-contrast-foreground) !important;
+  border-color: var(--pv-contrast-outline) !important;
+}
+:root[data-theme="dark"] .phase.active,
+:root[data-theme="dark"] .clickable-row.current-routine {
+  background: var(--pv-contrast-panel-active) !important;
+  border-color: #51cbbb !important;
+}
+:root[data-theme="dark"] .phase b,
+:root[data-theme="dark"] .r-info strong,
+:root[data-theme="dark"] .clickable-row strong {
+  color: var(--pv-contrast-foreground) !important;
+}
+:root[data-theme="dark"] .phase p,
+:root[data-theme="dark"] .r-info p,
+:root[data-theme="dark"] .schedule-task,
+:root[data-theme="dark"] .clickable-row .helper {
+  color: var(--pv-contrast-secondary) !important;
+}
+:root[data-theme="dark"] .routine-emoji,
+:root[data-theme="dark"] .tip-item .bulb,
+:root[data-theme="dark"] .stat-icon,
+:root[data-theme="dark"] .insight-circle {
+  background: #194759 !important;
+  color: #dbfff9 !important;
+  border-color: var(--pv-contrast-outline) !important;
+}
+:root[data-theme="dark"] .tip-item p,
+:root[data-theme="dark"] .schedule-slot {
+  color: var(--pv-contrast-secondary) !important;
+}
+/* Secondary calls to action must stay readable, including within the coach cards. */
+:root[data-theme="dark"] .btn-soft,
+:root[data-theme="dark"] .btn-outline,
+:root[data-theme="dark"] .size-option:not(.selected) {
+  background: #153b4b;
+  color: #d8fff9;
+  border: 1px solid #367481;
+}
+:root[data-theme="dark"] .btn-soft:hover,
+:root[data-theme="dark"] .btn-outline:hover {background:#1d5360;}
+/* Note: bright gradient primary buttons intentionally keep dark ink. */
+:root[data-theme="dark"] :is(button,a,input,select,textarea):focus-visible {
+  outline: 3px solid #c7ff77;
+  outline-offset: 3px;
+}
+@media (prefers-color-scheme:dark) {
+  :root[data-theme="auto"] .clickable-row,
+  :root[data-theme="auto"] .phase,
+  :root[data-theme="auto"] .routine-strip,
+  :root[data-theme="auto"] .clickable-row.current-routine {
+    background: var(--pv-contrast-panel) !important;
+    color: var(--pv-contrast-foreground) !important;
+    border-color: var(--pv-contrast-outline) !important;
+  }
+  :root[data-theme="auto"] .phase.active,
+  :root[data-theme="auto"] .clickable-row.current-routine {
+    background: var(--pv-contrast-panel-active) !important;
+    border-color: #51cbbb !important;
+  }
+  :root[data-theme="auto"] .phase b,
+  :root[data-theme="auto"] .r-info strong,
+  :root[data-theme="auto"] .clickable-row strong {color:var(--pv-contrast-foreground)!important;}
+  :root[data-theme="auto"] .phase p,
+  :root[data-theme="auto"] .r-info p,
+  :root[data-theme="auto"] .schedule-task,
+  :root[data-theme="auto"] .clickable-row .helper,
+  :root[data-theme="auto"] .tip-item p,
+  :root[data-theme="auto"] .schedule-slot {color:var(--pv-contrast-secondary)!important;}
+  :root[data-theme="auto"] .routine-emoji,
+  :root[data-theme="auto"] .tip-item .bulb,
+  :root[data-theme="auto"] .stat-icon,
+  :root[data-theme="auto"] .insight-circle {
+    background:#194759 !important;
+    color:#dbfff9 !important;
+    border-color:var(--pv-contrast-outline) !important;
+  }
+  :root[data-theme="auto"] .btn-soft,
+  :root[data-theme="auto"] .btn-outline,
+  :root[data-theme="auto"] .size-option:not(.selected) {
+    background:#153b4b;
+    color:#d8fff9;
+    border:1px solid #367481;
+  }
+  :root[data-theme="auto"] .btn-soft:hover,
+  :root[data-theme="auto"] .btn-outline:hover {background:#1d5360;}
+  :root[data-theme="auto"] :is(button,a,input,select,textarea):focus-visible {
+    outline:3px solid #c7ff77;
+    outline-offset:3px;
+  }
+}
+/* All instructional notes must inherit night-mode colors too; previous versions
+   used a fixed pale lavender background even when --ink became white. */
+:root[data-theme="dark"] .footnote,
+:root[data-theme="dark"] .modal-info,
+:root[data-theme="dark"] .habit-editor,
+:root[data-theme="dark"] .support-pending,
+:root[data-theme="dark"] .gentle-warning,
+:root[data-theme="dark"] .appearance-preview,
+:root[data-theme="dark"] .support-card {
+  background: #153745 !important;
+  color: #d6edf0 !important;
+  border: 1px solid #3b7684 !important;
+}
+:root[data-theme="dark"] .footnote :is(span,strong,small,b,p),
+:root[data-theme="dark"] .support-card :is(p,small) {color: #d6edf0!important;}
+@media (prefers-color-scheme:dark) {
+  :root[data-theme="auto"] .footnote,
+  :root[data-theme="auto"] .modal-info,
+  :root[data-theme="auto"] .habit-editor,
+  :root[data-theme="auto"] .support-pending,
+  :root[data-theme="auto"] .gentle-warning,
+  :root[data-theme="auto"] .appearance-preview,
+  :root[data-theme="auto"] .support-card {
+    background:#153745!important;
+    color:#d6edf0!important;
+    border:1px solid #3b7684!important;
+  }
+  :root[data-theme="auto"] .footnote :is(span,strong,small,b,p),
+  :root[data-theme="auto"] .support-card :is(p,small) {color:#d6edf0!important;}
+}
+
+/* Android release link: inherit day/night surface tokens, with readable disabled state. */
+.android-release-card {align-items:center;gap:12px}
+.android-release-card > div {min-width:0;flex:1}
+.android-release-card .btn {white-space:nowrap}
+.android-pending {font-size:12px;font-weight:750;line-height:1.7;padding:10px 12px;border-radius:12px;background:var(--primary-soft);color:var(--primary);max-width:190px;text-align:center}
+.android-release-card .checksum code {font-size:11px;direction:ltr;overflow-wrap:anywhere;unicode-bidi:isolate}
+@media(max-width:570px){.android-release-card{align-items:stretch;flex-direction:column}.android-release-card .btn,.android-pending{max-width:100%;width:100%;text-align:center}}

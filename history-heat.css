@@ -1,0 +1,25 @@
+/* پیوسته ۸.۱ — رنگ‌بندی تقویم تاریخچه بر اساس درصد انجام */
+.history-grid .cal-day[data-level]{transition:background .25s,box-shadow .25s}
+.history-grid .cal-day[data-level="0"]{background:var(--surface,#fafbfe)!important;border-color:var(--line,#e3e6ef)!important;color:var(--muted,#77829c)!important;box-shadow:none!important}
+.history-grid .cal-day[data-level="1"]{background:linear-gradient(135deg,#ffb199,#f0643f)!important;border-color:#e2552f!important;color:#3d0f02!important;box-shadow:none!important}
+.history-grid .cal-day[data-level="2"]{background:linear-gradient(135deg,#ffe08a,#f5ad1b)!important;border-color:#dc9a10!important;color:#3a2600!important;box-shadow:none!important}
+.history-grid .cal-day[data-level="3"]{background:linear-gradient(135deg,#a8f0c6,#3cc4a0)!important;border-color:#2fae8c!important;color:#04362a!important;box-shadow:0 0 8px #3cc4a033!important}
+.history-grid .cal-day[data-level="4"]{background:linear-gradient(135deg,#10c8b8,#0c8a6e)!important;border-color:#0aa58a!important;color:#f4fffb!important;box-shadow:0 0 16px #24e7c870!important}
+.history-grid .cal-day[data-level] small{color:inherit!important;opacity:.95}
+.history-grid .cal-day[data-level="4"] small,.history-grid .cal-day[data-level="4"] span{text-shadow:0 1px 2px #0005}
+:root[data-theme="dark"] .history-grid .cal-day[data-level="1"]{background:linear-gradient(135deg,#d9532f,#9e2f14)!important;border-color:#e46a46!important;color:#fff3ee!important}
+:root[data-theme="dark"] .history-grid .cal-day[data-level="2"]{background:linear-gradient(135deg,#e2a21a,#a86c05)!important;border-color:#f0b638!important;color:#1f1300!important}
+:root[data-theme="dark"] .history-grid .cal-day[data-level="3"]{background:linear-gradient(135deg,#3fbf98,#1d7d68)!important;border-color:#55d4ac!important;color:#effff8!important}
+@media(prefers-color-scheme:dark){
+:root[data-theme="auto"] .history-grid .cal-day[data-level="1"]{background:linear-gradient(135deg,#d9532f,#9e2f14)!important;border-color:#e46a46!important;color:#fff3ee!important}
+:root[data-theme="auto"] .history-grid .cal-day[data-level="2"]{background:linear-gradient(135deg,#e2a21a,#a86c05)!important;border-color:#f0b638!important;color:#1f1300!important}
+:root[data-theme="auto"] .history-grid .cal-day[data-level="3"]{background:linear-gradient(135deg,#3fbf98,#1d7d68)!important;border-color:#55d4ac!important;color:#effff8!important}
+}
+.history-grid .cal-day.selected{outline:2px solid #baff71!important;outline-offset:2px}
+.pct-legend{gap:10px 14px}
+.pct-legend i.lv{width:12px;height:12px;border-radius:4px;display:inline-block}
+.pct-legend .lv4{background:linear-gradient(135deg,#10c8b8,#0c8a6e)}
+.pct-legend .lv3{background:linear-gradient(135deg,#a8f0c6,#3cc4a0)}
+.pct-legend .lv2{background:linear-gradient(135deg,#ffe08a,#f5ad1b)}
+.pct-legend .lv1{background:linear-gradient(135deg,#ffb199,#f0643f)}
+.pct-legend .lv0{background:var(--surface,#fafbfe);border:1px solid var(--line,#ddd)}

@@ -1,0 +1,7 @@
+{
+  "GOOGLE_CLIENT_ID": "",
+  "PORT": 8790,
+  "MAX_BLOB": 5000000,
+  "VAPID_PRIVATE": "",
+  "VAPID_PUBLIC": ""
+}
